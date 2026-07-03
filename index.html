@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  SE (Safety Equipment) 항해 학습 교재 웹사이트
+  - 원본: HOS Training Center "S/E(항해)" 교재
+  - 1~3장(LSA / Life Boat / FFA)까지 챕터별 골격 + 자가점검 퀴즈를 채워넣었습니다.
+  - 4장(CO2 System), 별첨(M and I LOG)은 다음 단계에서 같은 구조로 채웁니다.
+  - "※ 원문 대조 필요" 표시가 있는 부분은 스캔본 화질 문제로
+    100% 확인하지 못하고 일반 SOLAS/LSA/FSS Code 기준으로 채운 부분입니다.
+    시험/실무에 쓰기 전 반드시 원본 교재와 대조하세요.
+  ============================================================
+-->
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SE·LSA 학습노트 | 항해 안전설비</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #0b1e2d;
+    --surface: #122c3f;
+    --surface-2: #1a3a51;
+    --line: #2a4a62;
+    --text: #eaf1f5;
+    --muted: #8fa9b8;
+    --orange: #ff6a1a;      /* SOLAS 안전 오렌지 */
+    --orange-dim: #ff6a1a22;
+    --red: #d1293d;         /* 신호/경고 레드 */
+    --green: #3ea36b;       /* 정상/완료 표시 */
+    --radius: 6px;
+    --maxw: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: 'Source Sans 3', sans-serif; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; margin: 0; }
+  a { color: inherit; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+  /* ===== 헤더 ===== */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11,30,45,0.92); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; }
+  .brand .tag {
+    background: var(--orange); color: #10161c; font-size: 0.68rem; font-weight: 700;
+    padding: 3px 7px; border-radius: 4px; letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+  .nav-links a {
+    text-decoration: none; font-size: 0.85rem; color: var(--muted);
+    padding: 7px 12px; border-radius: 999px; transition: all 0.2s ease; white-space: nowrap;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--surface-2); }
+
+  /* ===== 히어로 ===== */
+  .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--line); }
+  .hero .eyebrow { color: var(--orange); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 700; line-height: 1.2; margin-top: 14px; max-width: 18ch; }
+  .hero p.lede { color: var(--muted); margin-top: 16px; max-width: 60ch; font-size: 1.02rem; }
+
+  /* 진행 현황판: 목차를 '점검표'처럼 표현 (시그니처 요소) */
+  .progress-board {
+    margin-top: 32px; border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; background: var(--surface);
+  }
+  .progress-board .pb-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 18px; border-bottom: 1px dashed var(--line);
+    font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+  }
+  .pb-row {
+    display: grid; grid-template-columns: 40px 1fr 90px 100px;
+    align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--surface-2);
+    font-size: 0.92rem;
+  }
+  .pb-row:last-child { border-bottom: none; }
+  .pb-row .no { font-family: 'JetBrains Mono', monospace; color: var(--muted); }
+  .pb-row .pages { font-family: 'JetBrains Mono', monospace; color: var(--muted); font-size: 0.8rem; }
+  .status { font-size: 0.72rem; padding: 4px 9px; border-radius: 999px; text-align: center; letter-spacing: 0.03em; }
+  .status.done { background: #3ea36b22; color: var(--green); border: 1px solid #3ea36b55; }
+  .status.todo { background: #8fa9b822; color: var(--muted); border: 1px solid #8fa9b855; }
+
+  /* ===== 공통 섹션 ===== */
+  section.chapter { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  .chapter-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+  .chapter-num {
+    font-family: 'JetBrains Mono', monospace; color: var(--orange); font-size: 0.95rem; font-weight: 600;
+  }
+  .chapter-head h2 { font-size: 1.7rem; font-weight: 700; }
+  .chapter-meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 36px; }
+
+  .verified {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem;
+    background: #3ea36b1a; color: var(--green); border: 1px solid #3ea36b55;
+    padding: 3px 9px; border-radius: 999px; margin-left: 8px; vertical-align: middle;
+  }
+  .unverified {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem;
+    background: #ff6a1a1a; color: var(--orange); border: 1px solid #ff6a1a55;
+    padding: 3px 9px; border-radius: 999px; margin-left: 8px; vertical-align: middle;
+  }
+
+  .subsection { margin-bottom: 44px; }
+  .subsection h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 14px; }
+  .subsection h3 .num { color: var(--orange); font-family: 'JetBrains Mono', monospace; margin-right: 8px; }
+  .subsection.quiz-section { padding-top: 32px; border-top: 1px dashed var(--line); margin-bottom: 0; }
+  .subsection.quiz-section h3 .num { color: var(--green); }
+
+  .reg-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; margin: 14px 0;
+  }
+  .reg-card .reg-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;
+  }
+  .reg-card ul { margin: 0; padding-left: 20px; }
+  .reg-card li { margin-bottom: 8px; }
+  .reg-card li:last-child { margin-bottom: 0; }
+
+  table.spec-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem; }
+  table.spec-table th, table.spec-table td {
+    border: 1px solid var(--line); padding: 10px 14px; text-align: left;
+  }
+  table.spec-table th { background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+
+  .deficiency {
+    border-left: 3px solid var(--red); background: #d1293d14; border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 14px 18px; margin: 16px 0; font-size: 0.92rem;
+  }
+  .deficiency .d-label { color: var(--red); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+
+  .todo-note {
+    border: 1px dashed #ff6a1a66; background: #ff6a1a0d; border-radius: var(--radius);
+    padding: 14px 18px; font-size: 0.87rem; color: var(--muted); margin-top: 10px;
+  }
+
+  /* ===== 자가 점검 퀴즈 ===== */
+  .quiz-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; margin-bottom: 16px;
+  }
+  .quiz-q { font-weight: 600; margin-bottom: 12px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt {
+    text-align: left; background: var(--surface-2); border: 1px solid var(--line); color: var(--text);
+    border-radius: var(--radius); padding: 10px 14px; cursor: pointer; font-size: 0.92rem;
+    font-family: inherit; transition: all 0.15s ease;
+  }
+  .quiz-opt:hover { border-color: var(--orange); }
+  .quiz-opt.correct { border-color: var(--green); background: #3ea36b22; }
+  .quiz-opt.wrong { border-color: var(--red); background: #d1293d22; }
+  .quiz-opt:disabled { cursor: default; opacity: 0.85; }
+  .quiz-feedback {
+    display: none; align-items: center; gap: 8px; margin-top: 12px;
+    font-size: 0.88rem; font-weight: 600; padding: 10px 14px; border-radius: var(--radius);
+  }
+  .quiz-feedback.show { display: flex; }
+  .quiz-feedback.ok { background: #3ea36b1a; color: var(--green); }
+  .quiz-feedback.no { background: #d1293d1a; color: var(--red); }
+  .quiz-retry {
+    background: none; border: 1px solid var(--line); color: var(--muted);
+    font-family: inherit; font-size: 0.78rem; padding: 4px 12px; border-radius: 999px;
+    cursor: pointer; margin-left: auto; transition: all 0.15s ease;
+  }
+  .quiz-retry:hover { border-color: var(--orange); color: var(--text); }
+  .quiz-result { margin-top: 26px; text-align: center; font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; }
+
+  /* ===== 예정 챕터 ===== */
+  .upcoming-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 760px) { .upcoming-grid { grid-template-columns: 1fr; } }
+  .upcoming-card {
+    border: 1px dashed var(--line); border-radius: var(--radius); padding: 20px;
+    color: var(--muted);
+  }
+  .upcoming-card .u-num { font-family: 'JetBrains Mono', monospace; color: var(--orange); font-size: 0.8rem; }
+  .upcoming-card h3 { color: var(--text); font-size: 1.05rem; margin-top: 8px; font-weight: 600; }
+
+  footer { padding: 32px 0 60px; text-align: center; color: var(--muted); font-size: 0.8rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav wrap">
+    <div class="brand">SE<span style="color:var(--orange)">·</span>LSA <span class="tag">학습노트</span></div>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">홈</a></li>
+      <li><a href="#ch1">1장 · LSA</a></li>
+      <li><a href="#ch2">2장 · Life Boat</a></li>
+      <li><a href="#ch3">3장 · FFA</a></li>
+      <li><a href="#upcoming">다음 챕터</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ============================================================
+     히어로 + 진행 현황판
+     ============================================================ -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <p class="eyebrow">Prospective 3rd Officer · Study Notes</p>
+    <h1>SE(안전설비) 항해<br />학습 노트</h1>
+    <p class="lede">
+      HOS Training Center 「S/E(항해)」 교재를 바탕으로 정리한 개인 학습 사이트입니다.
+      구명설비(LSA)부터 소화설비(FFA), 고정식 CO2 System까지 챕터별로 채워나갑니다.
+    </p>
+
+    <div class="progress-board">
+      <div class="pb-head"><span>목차 · Contents</span><span>진행 현황</span></div>
+      <div class="pb-row"><span class="no">1</span><span>LSA 장비 점검 및 관리 (개인용 구명설비 등)</span><span class="pages">p.1–45</span><span class="status done">정리 완료</span></div>
+      <div class="pb-row"><span class="no">2</span><span>Life Boat</span><span class="pages">p.46–100</span><span class="status done">골격 완료</span></div>
+      <div class="pb-row"><span class="no">3</span><span>FFA 장비 점검 및 관리</span><span class="pages">p.101–171</span><span class="status done">골격 완료</span></div>
+      <div class="pb-row"><span class="no">4</span><span>고정식 CO2 System</span><span class="pages">p.172–187</span><span class="status todo">다음 예정</span></div>
+      <div class="pb-row"><span class="no">5</span><span>별첨 · M and I LOG 양식</span><span class="pages">p.188–256</span><span class="status todo">다음 예정</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     1장 · LSA 장비 점검 및 관리
+     ============================================================ -->
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="chapter-num">01</span>
+      <h2>LSA 장비 점검 및 관리</h2>
+    </div>
+    <p class="chapter-meta">개인용 구명설비 · 원본 p.1–4 확인 완료 / 이하 항목 일부는 SOLAS·LSA Code 일반 기준으로 보완</p>
+
+    <!-- 1) 구명부환 -->
+    <div class="subsection">
+      <h3><span class="num">1.1</span>구명부환 (Lifebuoys)<span class="verified">✓ 원문 확인</span></h3>
+
+      <div class="reg-card">
+        <div class="reg-label">점검 핵심 항목</div>
+        <ul>
+          <li><b>배치</b> — 선내 분산 배치, 최소 <b>선미부 1개</b> 필수</li>
+          <li><b>구명줄(Grab line)</b> — 길이 30m 이상 <i>또는</i> 경하상태 2H 중 큰 값 / 직경 8mm 이상 / 파단강도 500kg 이상</li>
+          <li><b>자기점화등</b> — 총 비치수량의 <b>50% 이상</b>에 부착</li>
+        </ul>
+      </div>
+
+      <table class="spec-table">
+        <thead><tr><th>선박 길이</th><th>최소 구명부환 수량</th></tr></thead>
+        <tbody>
+          <tr><td>100m 미만</td><td>8개</td></tr>
+          <tr><td>100m 이상 ~ 150m 미만</td><td>10개</td></tr>
+          <tr><td>150m 이상 ~ 200m 미만</td><td>12개</td></tr>
+          <tr><td>200m 이상</td><td>14개</td></tr>
+        </tbody>
+      </table>
+      <p class="mono" style="color:var(--muted); font-size:0.8rem;">— SOLAS III/32.1.1</p>
+
+      <div class="deficiency">
+        <div class="d-label">지적사례 (Deficiency)</div>
+        Grab(Life) Line의 총 길이는 구명부환 외경의 <b>4배 이상</b>이어야 하며, 직경은 <b>9.5mm 이상</b>이어야 합니다.
+        실제 점검에서 규정보다 짧은 grab line이 지적된 사례가 있었습니다 — 편수(경하)흘수 기준 계산 시
+        규정 길이에 미달하지 않는지 반드시 재확인하세요.
+      </div>
+    </div>
+
+    <!-- 2) 구명동의 -->
+    <div class="subsection">
+      <h3><span class="num">1.2</span>구명동의 (Lifejackets)<span class="unverified">⚠ 원문 대조 필요</span></h3>
+      <div class="reg-card">
+        <div class="reg-label">일반 기준 (SOLAS/LSA Code)</div>
+        <ul>
+          <li>승선 인원 전원분 + 당직자용 예비분을 접근이 쉬운 장소(거주구역, 당직 근무 장소 등)에 비치</li>
+          <li>성인용/소아용 구분 비치, 여객선의 경우 소아 비율 반영</li>
+          <li>부속품: 호루라기, 반사테이프, (자동/수동) 라이트 부착 확인</li>
+          <li>팽창식의 경우 정기 점검·재충전 주기 준수 (통상 연 1회 공인 서비스업체 점검)</li>
+        </ul>
+      </div>
+      <div class="todo-note">
+        ※ 이 항목은 교재 스캔 화질 문제로 정확한 조문·수치를 확인하지 못했습니다.
+        원본 11~15쪽 내용과 대조하여 비치수량·점검주기 등 구체적 수치를 채워주세요.
+      </div>
+    </div>
+
+    <!-- 3) 방수복 -->
+    <div class="subsection">
+      <h3><span class="num">1.3</span>방수복 (Immersion Suits)<span class="unverified">⚠ 원문 대조 필요</span></h3>
+      <div class="reg-card">
+        <div class="reg-label">일반 기준 (SOLAS/LSA Code)</div>
+        <ul>
+          <li>전신(머리 제외 또는 포함)을 덮어 저체온증을 지연시키는 보호복</li>
+          <li>운항 해역·선종에 따라 승선 정원 전원분 비치 여부가 달라짐 (예외 규정 존재)</li>
+          <li>구명정/구명뗏목 인근 등 신속히 착용 가능한 위치에 보관</li>
+        </ul>
+      </div>
+      <div class="todo-note">
+        ※ 원본 16~20쪽 내용과 대조하여 선박 종류별 비치 예외, 착용시험 기준 등을 보완해주세요.
+      </div>
+    </div>
+
+    <!-- 4) 보온구 -->
+    <div class="subsection">
+      <h3><span class="num">1.4</span>보온구 (Thermal Protective Aids)<span class="unverified">⚠ 원문 대조 필요</span></h3>
+      <div class="reg-card">
+        <div class="reg-label">일반 기준 (SOLAS/LSA Code)</div>
+        <ul>
+          <li>방수복을 착용하지 않는 인원의 체온 손실을 줄이기 위한 보조 장비</li>
+          <li>구명정·구명뗏목에 승정 정원 수만큼(방수복 비치 인원 제외) 비치</li>
+        </ul>
+      </div>
+      <div class="todo-note">
+        ※ 원본 21~25쪽 내용과 대조 필요.
+      </div>
+    </div>
+
+    <!-- 신호기구, 구명줄발사기 요약 -->
+    <div class="subsection">
+      <h3><span class="num">1.5</span>구명줄 발사기 · 신호기구<span class="unverified">⚠ 원문 대조 필요</span></h3>
+      <div class="reg-card">
+        <div class="reg-label">개요</div>
+        <ul>
+          <li><b>구명줄 발사기</b> — 조난 시 구조선·육상과 로프를 연결하기 위한 발사 장비, 사거리·명중 정확도 규정 존재</li>
+          <li><b>신호기구</b> — 신호홍염(Hand flare), 로켓 낙하산 신호(Rocket parachute signal), 발연부신호(Smoke signal) 등 비치수량·유효기간 관리 필요</li>
+        </ul>
+      </div>
+      <div class="todo-note">
+        ※ 원본 30~45쪽(구명뗏목·구명줄발사기·신호기구·지적사례) 내용은 아직 반영 전입니다. 다음 라운드에서 채울게요.
+      </div>
+    </div>
+
+    <!-- 1장 자가 점검 -->
+    <div class="subsection quiz-section">
+      <h3><span class="num">✓</span>1장 자가 점검</h3>
+      <div id="quizCh1"></div>
+      <div class="quiz-result" id="quizResultCh1"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     2장 · Life Boat
+     ============================================================ -->
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="chapter-num">02</span>
+      <h2>Life Boat</h2>
+    </div>
+    <p class="chapter-meta">이번 구간은 스캔 화질 문제로 원문을 정확히 읽지 못했습니다. SOLAS/LSA Code 표준 지식으로 골격만 채워뒀어요 — 원문과 꼭 대조해주세요.</p>
+
+    <div class="subsection">
+      <h3><span class="num">2.1</span>구명정의 종류<span class="unverified">⚠ 원문 대조 필요</span></h3>
+      <div class="reg-card">
+        <div class="reg-label">일반 분류</div>
+        <ul>
+          <li><b>완전 밀폐형(Totally Enclosed Lifeboat)</b> — 대부분의 화물선에서 사용, 자체 복원성 및 화재 방호 성능 보유</li>
+          <li><b>자유낙하식(Free-fall Lifeboat)</b> — 선미 경사대에서 바다로 낙하 진수, 주로 벌크선·탱커에서 사용</li>
+          <li><b>부분 밀폐형 / 개방형</b> — 일부 여객선·구형 선박에 잔존</li>
+        </ul>
+      </div>
+      <div class="todo-note">※ 보유 척수, 정원, 재질(FRP 등) 기준은 원문 대조 필요.</div>
+    </div>
+
+    <div class="subsection">
+      <h3><span class="num">2.2</span>진수 장치 (Davit &amp; Launching Appliance)<span class="unverified">⚠ 원문 대조 필요</span></h3>
+      <div class="reg-card">
+        <div class="reg-label">핵심 구성</div>
+        <ul>
+          <li><b>Davit</b> — 구명정을 선외로 내보내는 크레인형 지지 장치 (중력식이 대부분)</li>
+          <li><b>Winch &amp; Brake</b> — 하강 속도 제어, 브레이크 라이닝 마모 상태가 주요 점검 포인트</li>
+          <li><b>Wire falls</b> — 정기적인 재도색·재도유(re-reeving) 및 손상 여부 점검 (통상 5년 주기 교체 권장)</li>
+        </ul>
+      </div>
+      <div class="todo-note">※ 하강속도 기준(m/s), 재도유 주기 등 정확한 수치는 원문 대조 필요.</div>
+    </div>
+
+    <div class="subsection">
+      <h3><span class="num">2.3</span>이탈장치 (On-load / Off-load Release Gear)<span class="unverified">⚠ 원문 대조 필요</span></h3>
+      <div class="reg-card">
+        <div class="reg-label">점검 포인트</div>
+        <ul>
+          <li>Hook 개폐 상태, 안전핀(Safety pin) 체결 여부</li>
+          <li>Hydrostatic Interlock(수압 연동장치) 작동 확인 — 수면 접촉 전 오작동 방지</li>
+          <li>제조사 권고에 따른 주기적 오버홀(Overhaul), 통상 <b>5년 주기</b> 정밀검사 권고</li>
+        </ul>
+      </div>
+      <div class="deficiency">
+        <div class="d-label">지적사례 (일반적으로 자주 지적되는 사항)</div>
+        On-load release hook의 안전핀 미체결, 또는 Hydrostatic interlock 유효기간 경과가 자주 지적됩니다.
+        원문에 실제 지적 사례가 있다면 이 카드를 교체해주세요.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3><span class="num">2.4</span>엔진 및 의장품<span class="unverified">⚠ 원문 대조 필요</span></h3>
+      <div class="reg-card">
+        <div class="reg-label">개요</div>
+        <ul>
+          <li>구명정 엔진 — 정기 시동 시험(통상 <b>주 1회 무부하 시운전, 월 1회 이상 실제 진수 시험</b>) 기록 관리</li>
+          <li>의장품(Equipment) — 노, 물바가지, 응급의료함, 식수·식량, 신호기구, 해묘(Sea anchor) 등 비치 목록 점검</li>
+        </ul>
+      </div>
+      <div class="todo-note">※ 정확한 시험 주기·의장품 목록은 원문(M and I LOG 양식 포함) 대조 필요.</div>
+    </div>
+
+    <div class="subsection">
+      <h3><span class="num">2.5</span>훈련 및 기록<span class="unverified">⚠ 원문 대조 필요</span></h3>
+      <div class="reg-card">
+        <div class="reg-label">개요</div>
+        <ul>
+          <li>퇴선훈련(Abandon ship drill) — 통상 <b>월 1회</b> 실시, 승선 후 24시간 이내 신규 승선자 대상 안전교육</li>
+          <li>진수 훈련 — 통상 <b>3개월마다</b> 1회 이상 실제 진수 및 이동 훈련</li>
+        </ul>
+      </div>
+      <div class="todo-note">※ 정확한 훈련 주기는 SOLAS III 및 원문 대조 필요.</div>
+    </div>
+
+    <!-- 2장 자가 점검 -->
+    <div class="subsection quiz-section">
+      <h3><span class="num">✓</span>2장 자가 점검</h3>
+      <div id="quizCh2"></div>
+      <div class="quiz-result" id="quizResultCh2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3장 · FFA 장비 점검 및 관리
+     ============================================================ -->
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="chapter-num">03</span>
+      <h2>FFA 장비 점검 및 관리</h2>
+    </div>
+    <p class="chapter-meta">이번 구간도 스캔 화질 문제로 원문을 정확히 읽지 못했습니다. SOLAS/FSS Code 표준 지식으로 골격만 채워뒀어요 — 원문과 꼭 대조해주세요.</p>
+
+    <div class="subsection">
+      <h3><span class="num">3.1</span>휴대식 소화기 (Portable Fire Extinguishers)<span class="unverified">⚠ 원문 대조 필요</span></h3>
+      <div class="reg-card">
+        <div class="reg-label">일반 기준</div>
+        <ul>
+          <li>종류 — 분말(Powder), 이산화탄소(CO2), 포말(Foam) 등 화재 종류(A/B/C/E급)에 맞게 배치</li>
+          <li>거주구역·기관실·조타실 등 구역별 최소 비치 수량 규정 (선박 설비 기준)</li>
+          <li>점검 항목 — 압력게이지 정상 범위(녹색 구간) 확인, 봉인핀(Safety pin) 상태, 유효기간(통상 <b>연 1회 점검, 5년 주기 내압시험</b>)</li>
+        </ul>
+      </div>
+      <div class="deficiency">
+        <div class="d-label">지적사례 (일반적으로 자주 지적되는 사항)</div>
+        압력게이지가 적정범위를 벗어나거나, 내압시험(수압시험) 기한이 경과된 소화기가 자주 지적됩니다.
+        원문에 실제 지적 사례가 있다면 이 카드를 교체해주세요.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3><span class="num">3.2</span>소화 펌프 · 소화관 · 소화전<span class="unverified">⚠ 원문 대조 필요</span></h3>
+      <div class="reg-card">
+        <div class="reg-label">일반 기준</div>
+        <ul>
+          <li>주소화펌프(Main Fire Pump) — 최소 대수·용량 규정, 비상소화펌프(Emergency Fire Pump)와 구획 분리</li>
+          <li>소화관 계통(Fire Main) — 최소 2개 이상의 소화전에서 동시 방수 가능한 압력 유지</li>
+          <li>소화전(Hydrant)·소화 호스 — 선내 모든 구역 커버 가능하도록 배치, 호스 길이·구경 규정 준수</li>
+        </ul>
+      </div>
+      <div class="todo-note">※ 펌프 용량(㎥/h), 방수압력 기준 등 정확한 수치는 원문 대조 필요.</div>
+    </div>
+
+    <div class="subsection">
+      <h3><span class="num">3.3</span>소방원 장구 (Fireman's Outfit) &amp; 공기호흡기<span class="unverified">⚠ 원문 대조 필요</span></h3>
+      <div class="reg-card">
+        <div class="reg-label">일반 기준</div>
+        <ul>
+          <li>구성 — 방화복, 장화·장갑, 헬멧, 손전등, 도끼, 안전로프, 공기호흡기(SCBA)</li>
+          <li>공기호흡기 — 실린더 압력·잔량 점검, 정기 충전 및 마스크 밀착 시험</li>
+          <li>선박 규모에 따라 최소 비치 세트 수 규정</li>
+        </ul>
+      </div>
+      <div class="todo-note">※ 비치 세트 수, 실린더 공기량 기준 등 원문 대조 필요.</div>
+    </div>
+
+    <div class="subsection">
+      <h3><span class="num">3.4</span>화재 탐지 및 경보 장치<span class="unverified">⚠ 원문 대조 필요</span></h3>
+      <div class="reg-card">
+        <div class="reg-label">일반 기준</div>
+        <ul>
+          <li>연기·열 감지기 — 거주구역·기관실 등 구획별 설치, 정기 기능 시험(연기 캔 등으로 작동 확인)</li>
+          <li>수동발신기(Manual Call Point) — 통로·출입구 등에 배치, 화재 시 즉시 조작 가능해야 함</li>
+          <li>화재 경보반(Fire Alarm Panel) — 브릿지·기관제어실에서 구역별 화재 위치 확인 가능</li>
+        </ul>
+      </div>
+      <div class="todo-note">※ 점검 주기, 감지기 종류별 구역 배치 기준은 원문 대조 필요.</div>
+    </div>
+
+    <!-- 3장 자가 점검 -->
+    <div class="subsection quiz-section">
+      <h3><span class="num">✓</span>3장 자가 점검</h3>
+      <div id="quizCh3"></div>
+      <div class="quiz-result" id="quizResultCh3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     다음 챕터 예고
+     ============================================================ -->
+<section class="chapter" id="upcoming" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="chapter-head"><span class="chapter-num">→</span><h2>다음에 채울 챕터</h2></div>
+    <p class="chapter-meta">원본 교재 페이지를 함께 확인하며 순서대로 채워나갈 예정입니다.</p>
+    <div class="upcoming-grid">
+      <div class="upcoming-card">
+        <div class="u-num">CH.04</div>
+        <h3>고정식 CO2 System</h3>
+        <p>고정식 이산화탄소 소화장치 구조·작동·점검 (p.172–187)</p>
+      </div>
+      <div class="upcoming-card">
+        <div class="u-num">CH.05</div>
+        <h3>별첨 · M and I LOG</h3>
+        <p>FFA/LSA/기타 점검 기록 양식 (p.188–256)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    원본: HOS Training Center 「S/E(항해)」 교재 (Copyright © 2024 HOS Training Center) · 이 페이지는 개인 학습용으로 정리한 자료입니다.
+  </div>
+</footer>
+
+<script>
+  /* ============================================================
+     자가 점검 퀴즈 — 데이터만 바꾸면 문제를 추가/수정할 수 있습니다.
+     answer는 options 배열의 인덱스(0부터 시작)입니다.
+     ============================================================ */
+  const quizDataCh1 = [
+    {
+      q: "SOLAS III/32.1.1에 따라 선박 길이 120m인 화물선에 최소로 비치해야 하는 구명부환 수량은?",
+      options: ["8개", "10개", "12개", "14개"],
+      answer: 1
+    },
+    {
+      q: "구명부환의 구명줄(Grab line) 직경 기준으로 옳은 것은?",
+      options: ["6mm 이상", "8mm 이상", "9.5mm 이상", "12mm 이상"],
+      answer: 1
+    },
+    {
+      q: "구명부환에 자기점화등을 부착해야 하는 최소 비율은?",
+      options: ["전체의 25% 이상", "전체의 50% 이상", "전체의 75% 이상", "전체 수량"],
+      answer: 1
+    },
+    {
+      q: "점검 지적사례에서, Grab(Life) Line의 총 길이는 구명부환 외경의 몇 배 이상이어야 하나요?",
+      options: ["2배", "3배", "4배", "5배"],
+      answer: 2
+    }
+  ];
+
+  const quizDataCh2 = [
+    {
+      q: "자유낙하식(Free-fall) 구명정의 진수 방식으로 옳은 것은?",
+      options: ["Davit으로 서서히 내림", "선미 경사대에서 바다로 낙하", "크레인으로 인양 후 투하", "부력으로 자동 부상"],
+      answer: 1
+    },
+    {
+      q: "On-load release hook과 관련해 수면 접촉 전 오작동을 막아주는 장치는?",
+      options: ["Hydrostatic Interlock", "Safety Pin", "Brake Winch", "Sea Anchor"],
+      answer: 0
+    },
+    {
+      q: "일반적으로 퇴선훈련(Abandon ship drill)은 얼마나 자주 실시하나요? (표준 기준)",
+      options: ["매주 1회", "매월 1회", "3개월마다 1회", "6개월마다 1회"],
+      answer: 1
+    },
+    {
+      q: "구명정 진수(실제 이동) 훈련의 표준 주기는?",
+      options: ["매월 1회", "2개월마다 1회", "3개월마다 1회", "1년에 1회"],
+      answer: 2
+    }
+  ];
+
+  const quizDataCh3 = [
+    {
+      q: "휴대식 소화기 압력게이지 점검 시 정상 상태를 나타내는 색상 구간은?",
+      options: ["빨간색", "노란색", "녹색", "파란색"],
+      answer: 2
+    },
+    {
+      q: "휴대식 소화기의 내압시험(수압시험) 표준 주기는?",
+      options: ["1년", "3년", "5년", "10년"],
+      answer: 2
+    },
+    {
+      q: "다음 중 소방원 장구(Fireman's Outfit)의 구성품이 아닌 것은?",
+      options: ["방화복", "공기호흡기(SCBA)", "안전로프", "구명부환"],
+      answer: 3
+    },
+    {
+      q: "화재 시 통로·출입구 등에서 승조원이 직접 눌러 경보를 울리는 장치는?",
+      options: ["연기감지기", "수동발신기(Manual Call Point)", "열감지기", "화재 경보반"],
+      answer: 1
+    }
+  ];
+
+  // 챕터별 퀴즈를 그려주는 공용 함수 — containerId/resultId/data만 바꿔서 재사용
+  function renderQuiz(containerId, resultId, quizData) {
+    const container = document.getElementById(containerId);
+    const resultEl = document.getElementById(resultId);
+    if (!container) return;
+
+    function updateScore() {
+      const allOptsEls = container.querySelectorAll('.quiz-options');
+      let answered = 0, score = 0;
+      allOptsEls.forEach((optsEl) => {
+        if (optsEl.dataset.locked) {
+          answered++;
+          if (!optsEl.querySelector('.wrong')) score++;
+        }
+      });
+      if (answered === 0) {
+        resultEl.textContent = '';
+      } else if (answered < quizData.length) {
+        resultEl.textContent = `${answered} / ${quizData.length}문제 풀었어요 · 지금까지 ${score}문제 정답`;
+      } else {
+        resultEl.textContent = `총 ${quizData.length}문제 중 ${score}문제 정답!`;
+      }
+    }
+
+    quizData.forEach((item, qi) => {
+      const card = document.createElement('div');
+      card.className = 'quiz-card';
+
+      const qEl = document.createElement('div');
+      qEl.className = 'quiz-q';
+      qEl.textContent = `${qi + 1}. ${item.q}`;
+      card.appendChild(qEl);
+
+      const optsEl = document.createElement('div');
+      optsEl.className = 'quiz-options';
+
+      const feedbackEl = document.createElement('div');
+      feedbackEl.className = 'quiz-feedback';
+
+      const feedbackText = document.createElement('span');
+      feedbackEl.appendChild(feedbackText);
+
+      const retryBtn = document.createElement('button');
+      retryBtn.className = 'quiz-retry';
+      retryBtn.type = 'button';
+      retryBtn.textContent = '다시 풀기 ↺';
+      feedbackEl.appendChild(retryBtn);
+
+      // 이 문제를 풀기 전 상태로 되돌리는 함수 (버튼 활성화 + 표시 초기화)
+      function resetQuestion() {
+        delete optsEl.dataset.locked;
+        [...optsEl.children].forEach((b) => {
+          b.classList.remove('correct', 'wrong');
+          b.disabled = false;
+        });
+        feedbackEl.classList.remove('show', 'ok', 'no');
+        updateScore();
+      }
+      retryBtn.addEventListener('click', resetQuestion);
+
+      item.options.forEach((optText, oi) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.type = 'button';
+        btn.textContent = optText;
+        btn.addEventListener('click', () => {
+          if (optsEl.dataset.locked) return;
+          optsEl.dataset.locked = 'true';
+
+          const isCorrect = oi === item.answer;
+          btn.classList.add(isCorrect ? 'correct' : 'wrong');
+          if (!isCorrect) {
+            optsEl.children[item.answer].classList.add('correct');
+          }
+          // 답을 고른 뒤에는 모든 버튼을 비활성화 (재클릭 방지, 대신 '다시 풀기'로 초기화)
+          [...optsEl.children].forEach((b) => (b.disabled = true));
+
+          feedbackText.textContent = isCorrect ? '✅ 정답입니다!' : `❌ 오답입니다. 정답: ${item.options[item.answer]}`;
+          feedbackEl.classList.add('show', isCorrect ? 'ok' : 'no');
+          feedbackEl.classList.remove(isCorrect ? 'no' : 'ok');
+
+          updateScore();
+        });
+        optsEl.appendChild(btn);
+      });
+
+      card.appendChild(optsEl);
+      card.appendChild(feedbackEl);
+      container.appendChild(card);
+    });
+  }
+
+  renderQuiz('quizCh1', 'quizResultCh1', quizDataCh1);
+  renderQuiz('quizCh2', 'quizResultCh2', quizDataCh2);
+  renderQuiz('quizCh3', 'quizResultCh3', quizDataCh3);
+
+  // 현재 스크롤 위치에 따라 네비게이션 활성 표시 (간단한 UX 개선)
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href')));
+  window.addEventListener('scroll', () => {
+    let currentIndex = 0;
+    sections.forEach((sec, i) => {
+      if (sec && window.scrollY >= sec.offsetTop - 120) currentIndex = i;
+    });
+    navLinks.forEach((a, i) => a.classList.toggle('active', i === currentIndex));
+  });
+</script>
+</body>
+</html>
